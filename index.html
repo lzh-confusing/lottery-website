@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>抽奖活动</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1> 抽奖活动 </h1>
+            <p class="subtitle">每人都有奖</p>
+        </header>
+
+        <div class="lottery-section">
+            <div class="user-info">
+                <label for="userId">请输入您的参与编号 (1-50)：</label>
+                <input type="number" id="userId" min="1" max="50" placeholder="输入1-50的数字">
+                <button id="checkBtn" class="btn btn-secondary">确认参与</button>
+            </div>
+
+            <div id="lotteryArea" class="lottery-area hidden">
+                <div class="user-status">
+                    <h3>参与者编号：<span id="currentUserId"></span></h3>
+                    <p>点击下方按钮开始抽奖！</p>
+                </div>
+
+                <div class="lottery-wheel" id="lotteryWheel">
+                    <div class="wheel-center">抽奖</div>
+                </div>
+
+                <button id="drawBtn" class="btn btn-primary">🎲 开始抽奖</button>
+
+                <div id="result" class="result hidden">
+                    <div class="prize-animation">
+                        <div id="prizeIcon" class="prize-icon"></div>
+                        <h2 id="prizeTitle" class="prize-title"></h2>
+                        <p id="prizeDesc" class="prize-desc"></p>
+                        <div id="prizeLevel" class="prize-level"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="historySection" class="history-section hidden">
+                <h3>🏆 奖项设置</h3>
+                <div class="prizes-list">
+                    <div class="prize-item first-prize">一等奖 (1名)</div>
+                    <div class="prize-item second-prize">二等奖 (2名)</div>
+                    <div class="prize-item third-prize">三等奖 (5名)</div>
+                    <div class="prize-item fourth-prize">四等奖 (10名)</div>
+                    <div class="prize-item fifth-prize">五等奖 (32名)</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="successMessage" class="success-message hidden">
+            <div class="success-content">
+                <h3>🎊 恭喜您！</h3>
+                <p>抽奖完成</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

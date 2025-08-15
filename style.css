@@ -1,0 +1,342 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #ff6b6b, #ffa500);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.subtitle {
+    font-size: 1.2em;
+    opacity: 0.9;
+}
+
+.lottery-section {
+    padding: 40px 30px;
+}
+
+.user-info {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.user-info label {
+    display: block;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.user-info input {
+    width: 200px;
+    padding: 12px;
+    font-size: 1.1em;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 15px;
+    transition: border-color 0.3s;
+}
+
+.user-info input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.btn {
+    padding: 12px 30px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #ffa500, #ff6b6b);
+    color: white;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(255, 165, 0, 0.3);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.lottery-area {
+    text-align: center;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.user-status {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.user-status h3 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 1.3em;
+}
+
+.user-status p {
+    color: #666;
+    font-size: 1.1em;
+}
+
+.lottery-wheel {
+    width: 200px;
+    height: 200px;
+    border: 8px solid #667eea;
+    border-radius: 50%;
+    margin: 30px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 1.5em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.lottery-wheel:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+}
+
+.lottery-wheel.spinning {
+    animation: spin 2s cubic-bezier(0.23, 1, 0.32, 1);
+    background: linear-gradient(135deg, #ff6b6b, #ffa500);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(1440deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.result {
+    margin-top: 30px;
+    animation: prizeShow 0.8s ease-out;
+}
+
+@keyframes prizeShow {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) translateY(50px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.prize-animation {
+    background: linear-gradient(135deg, #fff, #f8f9fa);
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.prize-icon {
+    font-size: 4em;
+    margin-bottom: 20px;
+}
+
+.prize-title {
+    font-size: 2em;
+    margin-bottom: 15px;
+    color: #333;
+    font-weight: bold;
+}
+
+.prize-desc {
+    font-size: 1.2em;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.prize-level {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    color: white;
+    font-size: 1.1em;
+}
+
+/* 奖项等级样式 */
+.first-prize .prize-level {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+}
+
+.second-prize .prize-level {
+    background: linear-gradient(135deg, #C0C0C0, #A9A9A9);
+}
+
+.third-prize .prize-level {
+    background: linear-gradient(135deg, #CD7F32, #B8860B);
+}
+
+.fourth-prize .prize-level {
+    background: linear-gradient(135deg, #32CD32, #228B22);
+}
+
+.fifth-prize .prize-level {
+    background: linear-gradient(135deg, #90EE90, #32CD32);
+}
+
+.history-section {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.history-section h3 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.4em;
+}
+
+.prizes-list {
+    display: grid;
+    gap: 12px;
+}
+
+.prize-item {
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    color: white;
+    font-size: 1.1em;
+}
+
+.first-prize { background: linear-gradient(135deg, #FFD700, #FFA500); color: #333; }
+.second-prize { background: linear-gradient(135deg, #C0C0C0, #A9A9A9); color: #333; }
+.third-prize { background: linear-gradient(135deg, #CD7F32, #B8860B); color: white; }
+.fourth-prize { background: linear-gradient(135deg, #32CD32, #228B22); color: white; }
+.fifth-prize { background: linear-gradient(135deg, #90EE90, #32CD32); color: #333; }
+
+.success-message {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.success-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    animation: bounceIn 0.6s ease-out;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.05); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.success-content h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+.success-content p {
+    color: #666;
+    font-size: 1.1em;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+    .container {
+        margin: 10px;
+        border-radius: 15px;
+    }
+
+    header h1 {
+        font-size: 2em;
+    }
+
+    .lottery-section {
+        padding: 30px 20px;
+    }
+
+    .lottery-wheel {
+        width: 150px;
+        height: 150px;
+        font-size: 1.2em;
+    }
+
+    .user-info input {
+        width: 100%;
+        max-width: 250px;
+    }
+}
